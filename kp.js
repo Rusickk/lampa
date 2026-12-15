@@ -400,19 +400,13 @@
     // БЛОК 3: КАРТОЧКА ФИЛЬМА («ОЦЕНКИ КП» И «ТРЕЙЛЕРЫ КП»)
     // =========================================================================
 
-    Lampa.Listener.follow('full', function (e) {
-        if (e.type !== 'complite') return;
-
-        var render = e.object && e.object.activity && e.object.activity.render ? e.object.activity.render() : null;
-        if (!render || !render.length) return;
+    function attachCardButtons(render, movie, extraData, extraObj) {
+        if (!render || !render.length || !movie) return;
 
         var mainTarget = render.find('.full-start-new__buttons, .full-start__buttons').first();
         var watchContainer = render.find('.buttons--container').first();
 
         if (!mainTarget.length) return;
-
-        var movie = (e.data && e.data.movie) || e.data;
-        if (!movie) return;
 
         var token = getAccountToken();
 
@@ -454,8 +448,8 @@
 
                     function getOrResolveKpId(cb) {
                         var existingKpId = movie.kinopoisk_id ||
-                            (e.data && e.data.card && e.data.card.kinopoisk_id) ||
-                            (e.object && e.object.card && e.object.card.kinopoisk_id);
+                            (extraData && extraData.card && extraData.card.kinopoisk_id) ||
+                            (extraObj && extraObj.card && extraObj.card.kinopoisk_id);
 
                         if (existingKpId) {
                             movie.kinopoisk_id = existingKpId;
@@ -463,7 +457,7 @@
                             return;
                         }
 
-                        var isTv = (movie.type === 'tv' || movie.method === 'tv' || (e.data && (e.data.method === 'tv' || e.data.type === 'tv')) || !!movie.name || !!movie.first_air_date || !!movie.number_of_seasons || !!movie.seasons);
+                        var isTv = (movie.type === 'tv' || movie.method === 'tv' || (extraData && (extraData.method === 'tv' || extraData.type === 'tv')) || !!movie.name || !!movie.first_air_date || !!movie.number_of_seasons || !!movie.seasons);
                         var movieType = isTv ? 'tv' : 'movie';
                         var cacheKeyId = 'kp_resolved_id_' + (movie.id || movie.imdb_id || encodeURIComponent(movie.original_title || movie.title || movie.name || ''));
                         var cachedId = Lampa.Storage.get(cacheKeyId, '');
@@ -741,7 +735,22 @@
                 });
             });
         }
+    }
+
+    Lampa.Listener.follow('full', function (e) {
+        if (e.type !== 'complite') return;
+        var render = e.object && e.object.activity && e.object.activity.render ? e.object.activity.render() : null;
+        var movie = (e.data && e.data.movie) || e.data;
+        attachCardButtons(render, movie, e.data, e.object);
     });
+
+    // Если kp.js догрузился асинхронно, когда карточка фильма уже открыта (часто на мобилке)
+    try {
+        var curAct = Lampa.Activity && Lampa.Activity.active ? Lampa.Activity.active() : null;
+        if (curAct && curAct.component === 'full' && curAct.activity && curAct.activity.render) {
+            attachCardButtons(curAct.activity.render(), curAct.card || curAct.movie, curAct, curAct);
+        }
+    } catch (err) {}
 
     // =========================================================================
     // БЛОК 4: ЗАКЛАДКИ КИНОПОИСКА («БУДУ СМОТРЕТЬ»)
