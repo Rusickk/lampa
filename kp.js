@@ -403,24 +403,25 @@
     Lampa.Listener.follow('full', function (e) {
         if (e.type !== 'complite') return;
 
-        var checkTimer = setInterval(function () {
-            var mainTarget = jq('.full-start-new__buttons, .full-start__buttons').first();
-            var watchContainer = jq('.buttons--container');
+        var render = e.object && e.object.activity && e.object.activity.render ? e.object.activity.render() : null;
+        if (!render || !render.length) return;
 
-            if (mainTarget.length > 0) {
-                clearInterval(checkTimer);
+        var mainTarget = render.find('.full-start-new__buttons, .full-start__buttons').first();
+        var watchContainer = render.find('.buttons--container').first();
 
-                var movie = e.data.movie || e.data;
-                if (!movie) return;
+        if (!mainTarget.length) return;
 
-                var token = getAccountToken();
+        var movie = (e.data && e.data.movie) || e.data;
+        if (!movie) return;
 
-                // -------------------------------------------------------------
-                // 3.1. Кнопка «КП» (в основном ряду карточки)
-                // -------------------------------------------------------------
-                if (mainTarget.find('.button--kinopoisk').length === 0) {
-                    var btnKp = jq('<div class="full-start__button selector button--kinopoisk">' + kpLogo + '<span>КП</span></div>');
-                    mainTarget.append(btnKp);
+        var token = getAccountToken();
+
+        // -------------------------------------------------------------
+        // 3.1. Кнопка «КП» (в основном ряду текущей карточки)
+        // -------------------------------------------------------------
+        if (mainTarget.find('.button--kinopoisk').length === 0) {
+            var btnKp = jq('<div class="full-start__button selector button--kinopoisk">' + kpLogo + '<span>КП</span></div>');
+            mainTarget.append(btnKp);
 
                     // Фоновая предзагрузка статуса (для мгновенного открытия)
                     function loadStatus(kpId, cb) {
@@ -650,87 +651,96 @@
                     }
                 }
 
-                // -------------------------------------------------------------
-                // 3.2. Кнопка «Трейлеры КП» (в меню «Смотреть»)
-                // -------------------------------------------------------------
-                if (watchContainer.length > 0 && watchContainer.find('.button--kinopoisk_trailers').length === 0) {
-                    var btnTrailer = jq('<div class="full-start__button selector button--kinopoisk_trailers">' + buttonTrailersIcon + '<span>Трейлеры КП</span></div>');
-                    watchContainer.append(btnTrailer);
+        // -------------------------------------------------------------
+        // 3.2. Кнопка «Трейлеры КП» (в меню «Смотреть» текущей карточки)
+        // -------------------------------------------------------------
+        if (watchContainer.length > 0 && watchContainer.find('.button--kinopoisk_trailers').length === 0) {
+            var btnTrailer = jq('<div class="full-start__button selector button--kinopoisk_trailers">' + buttonTrailersIcon + '<span>Трейлеры КП</span></div>');
 
-                    btnTrailer.on('hover:enter', function () {
-                        var cacheKeyTrailer = 'kp_trailers_' + (movie.kinopoisk_id || movie.id || '');
-                        var cachedTrailers = Lampa.Storage.get(cacheKeyTrailer, null);
-                        if (cachedTrailers && cachedTrailers.length > 0) {
+            // Защита от случайного закрепления «Трейлеры КП» как приоритетной кнопки вместо «Смотреть»
+            try {
+                if (Lampa.Utils && Lampa.Utils.hash) {
+                    var trailerHash = String(Lampa.Utils.hash(btnTrailer.clone().removeClass('focus').prop('outerHTML')));
+                    if (String(Lampa.Storage.get('full_btn_priority', '')) === trailerHash) {
+                        Lampa.Storage.set('full_btn_priority', '');
+                    }
+                }
+            } catch (err) {}
+
+            watchContainer.append(btnTrailer);
+
+            btnTrailer.on('hover:enter', function () {
+                var cacheKeyTrailer = 'kp_trailers_' + (movie.kinopoisk_id || movie.id || '');
+                var cachedTrailers = Lampa.Storage.get(cacheKeyTrailer, null);
+                if (cachedTrailers && cachedTrailers.length > 0) {
+                    Lampa.Select.show({
+                        title: 'Трейлеры КП',
+                        items: cachedTrailers,
+                        onSelect: function (a) {
+                            Lampa.Player.play(a);
+                            Lampa.Player.playlist(cachedTrailers);
+                            Lampa.Controller.toggle('player');
+                        },
+                        onBack: function () {
+                            Lampa.Controller.toggle('full_start');
+                        }
+                    });
+                    return;
+                }
+
+                var requestUrl = scriptUrl + '?method=getTrailers';
+                if (movie.kinopoisk_id) {
+                    requestUrl += '&kp_id=' + movie.kinopoisk_id;
+                } else {
+                    var trTitle = movie.original_title || movie.original_name || movie.title || movie.name || '';
+                    var trDate = movie.release_date || movie.first_air_date || '';
+                    requestUrl += '&imdb_id=' + encodeURIComponent(movie.imdb_id || '') +
+                        '&tmdb_id=' + encodeURIComponent(movie.id || '') +
+                        '&title=' + encodeURIComponent(trTitle) +
+                        '&year=' + encodeURIComponent(trDate ? String(trDate).slice(0, 4) : '');
+                }
+
+                network.silent(requestUrl, function (data) {
+                    if (data && data.data && data.data.movie && data.data.movie.trailers && data.data.movie.trailers.total > 0) {
+                        var trailers = data.data.movie.trailers.items;
+                        var trailersList = [];
+                        for (var i = 0; i < trailers.length; i++) {
+                            var tr = trailers[i];
+                            var date = new Date(tr.createdAt);
+                            trailersList.push({
+                                title: tr.title,
+                                subtitle: date.getDate() + ' ' + Lampa.Lang.translate('month_' + date.getMonth() + '_e') + ' ' + date.getFullYear(),
+                                url: scriptUrl + '?url=' + encodeURIComponent(tr.streamUrl),
+                                icon: '<img class="size-youtube" src="https:' + tr.preview.avatarsUrl + '/280x178">',
+                                template: 'selectbox_icon'
+                            });
+                        }
+
+                        if (trailersList.length > 0) {
+                            Lampa.Storage.set(cacheKeyTrailer, trailersList);
                             Lampa.Select.show({
                                 title: 'Трейлеры КП',
-                                items: cachedTrailers,
+                                items: trailersList,
                                 onSelect: function (a) {
                                     Lampa.Player.play(a);
-                                    Lampa.Player.playlist(cachedTrailers);
+                                    Lampa.Player.playlist(trailersList);
                                     Lampa.Controller.toggle('player');
                                 },
                                 onBack: function () {
                                     Lampa.Controller.toggle('full_start');
                                 }
                             });
-                            return;
-                        }
-
-                        var requestUrl = scriptUrl + '?method=getTrailers';
-                        if (movie.kinopoisk_id) {
-                            requestUrl += '&kp_id=' + movie.kinopoisk_id;
                         } else {
-                            requestUrl += '&imdb_id=' + (movie.imdb_id || '') +
-                                '&tmdb_id=' + (movie.id || '') +
-                                '&title=' + encodeURIComponent(movie.original_title || movie.title || '') +
-                                '&year=' + (movie.release_date ? movie.release_date.slice(0, 4) : '');
+                            showNotify('Трейлеры не найдены');
                         }
-
-                        network.silent(requestUrl, function (data) {
-                            if (data && data.data && data.data.movie && data.data.movie.trailers && data.data.movie.trailers.total > 0) {
-                                var trailers = data.data.movie.trailers.items;
-                                var trailersList = [];
-                                for (var i = 0; i < trailers.length; i++) {
-                                    var tr = trailers[i];
-                                    var date = new Date(tr.createdAt);
-                                    trailersList.push({
-                                        title: tr.title,
-                                        subtitle: date.getDate() + ' ' + Lampa.Lang.translate('month_' + date.getMonth() + '_e') + ' ' + date.getFullYear(),
-                                        url: scriptUrl + '?url=' + encodeURIComponent(tr.streamUrl),
-                                        icon: '<img class="size-youtube" src="https:' + tr.preview.avatarsUrl + '/280x178">',
-                                        template: 'selectbox_icon'
-                                    });
-                                }
-
-                                if (trailersList.length > 0) {
-                                    Lampa.Storage.set(cacheKeyTrailer, trailersList);
-                                    Lampa.Select.show({
-                                        title: 'Трейлеры КП',
-                                        items: trailersList,
-                                        onSelect: function (a) {
-                                            Lampa.Player.play(a);
-                                            Lampa.Player.playlist(trailersList);
-                                            Lampa.Controller.toggle('player');
-                                        },
-                                        onBack: function () {
-                                            Lampa.Controller.toggle('full_start');
-                                        }
-                                    });
-                                } else {
-                                    showNotify('Трейлеры не найдены');
-                                }
-                            } else {
-                                showNotify('Трейлеры не найдены');
-                            }
-                        }, function () {
-                            showNotify('Ошибка соединения');
-                        });
-                    });
-                }
-            }
-        }, 100);
-
-        setTimeout(function () { clearInterval(checkTimer); }, 5000);
+                    } else {
+                        showNotify('Трейлеры не найдены');
+                    }
+                }, function () {
+                    showNotify('Ошибка соединения');
+                });
+            });
+        }
     });
 
     // =========================================================================
