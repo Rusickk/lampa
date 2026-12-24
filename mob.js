@@ -134,10 +134,11 @@
             '        left: 0 !important;',
             '        right: 0 !important;',
             '        bottom: 0 !important;',
-            '        background: rgba(8, 8, 10, 0.94) !important;',
-            '        backdrop-filter: blur(18px) !important;',
-            '        -webkit-backdrop-filter: blur(18px) !important;',
-            '        border-top: 1px solid rgba(255, 255, 255, 0.08) !important;',
+            '        background: #000000 !important;',
+            '        backdrop-filter: none !important;',
+            '        -webkit-backdrop-filter: none !important;',
+            '        border: none !important;',
+            '        box-shadow: none !important;',
             '    }',
             '',
             '    .navigation-bar__body,',
@@ -146,10 +147,11 @@
             '    body.glass--style-opacity--blacked .navigation-bar__body,',
             '    body.platform--apple .navigation-bar__body {',
             '        border-radius: 0 !important;',
-            '        background: transparent !important;',
+            '        background: #000000 !important;',
             '        backdrop-filter: none !important;',
             '        -webkit-backdrop-filter: none !important;',
             '        box-shadow: none !important;',
+            '        border: none !important;',
             '        padding: 0 !important;',
             '        height: 46px !important;',
             '        display: flex !important;',
@@ -172,8 +174,8 @@
             '    }',
             '',
             '    .navigation-bar__icon {',
-            '        width: 22px !important;',
-            '        height: 22px !important;',
+            '        width: 24px !important;',
+            '        height: 24px !important;',
             '        margin: 0 !important;',
             '        display: flex !important;',
             '        align-items: center !important;',
@@ -181,8 +183,8 @@
             '    }',
             '',
             '    .navigation-bar__icon svg {',
-            '        width: 22px !important;',
-            '        height: 22px !important;',
+            '        width: 24px !important;',
+            '        height: 24px !important;',
             '        display: block !important;',
             '    }',
             '',
@@ -400,34 +402,34 @@
     // =====================================================================
     var navIcons = {
         main:
-            '<svg class="mob-ico--outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
-                '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/>' +
+            '<svg class="mob-ico--outline" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+                '<path d="M3.5 10.4 10.6 4.1Q12 2.9 13.4 4.1L20.5 10.4Q21 10.9 21 11.7V20Q21 21.5 19.5 21.5H15.1V15.3Q15.1 12.8 12 12.8Q8.9 12.8 8.9 15.3V21.5H4.5Q3 21.5 3 20V11.7Q3 10.9 3.5 10.4Z"/>' +
             '</svg>' +
-            '<svg class="mob-ico--solid" viewBox="0 0 24 24" fill="currentColor">' +
-                '<path d="M12.64 2.45a1 1 0 0 0-1.28 0l-9 7.5A1 1 0 0 0 2 10.72V20a2 2 0 0 0 2 2h5a1 1 0 0 0 1-1v-5.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V21a1 1 0 0 0 1 1h5a2 2 0 0 0 2-2v-9.28a1 1 0 0 0-.36-.77l-9-7.5z"/>' +
+            '<svg class="mob-ico--solid" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">' +
+                '<path d="M3.5 10.4 10.6 4.1Q12 2.9 13.4 4.1L20.5 10.4Q21 10.9 21 11.7V20Q21 21.5 19.5 21.5H15.1V15.3Q15.1 12.8 12 12.8Q8.9 12.8 8.9 15.3V21.5H4.5Q3 21.5 3 20V11.7Q3 10.9 3.5 10.4Z"/>' +
             '</svg>',
         search:
-            '<svg class="mob-ico--outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
-                '<circle cx="11" cy="11" r="7"/>' +
-                '<line x1="20" y1="20" x2="16.2" y2="16.2"/>' +
+            '<svg class="mob-ico--outline" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+                '<path d="M8.2 10.6a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0Z"/>' +
+                '<path d="m20.4 16 3.1 4.1M1 5.2h6M1 10.2h4.5M1 15.2h6"/>' +
             '</svg>' +
-            '<svg class="mob-ico--solid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' +
-                '<circle cx="11" cy="11" r="7"/>' +
-                '<line x1="20" y1="20" x2="16.2" y2="16.2"/>' +
+            '<svg class="mob-ico--solid" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                '<path d="M8.2 10.6a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0Z"/>' +
+                '<path d="m20.4 16 3.1 4.1M1 5.2h6M1 10.2h4.5M1 15.2h6"/>' +
             '</svg>',
         bookmarks:
-            '<svg class="mob-ico--outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
-                '<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/>' +
+            '<svg class="mob-ico--outline" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+                '<path d="M6 4.8Q6 3 7.8 3H16.2Q18 3 18 4.8V21L12 17.2L6 21L6 4.8Z"/>' +
             '</svg>' +
-            '<svg class="mob-ico--solid" viewBox="0 0 24 24" fill="currentColor">' +
-                '<path d="M6 2a2 2 0 0 0-2 2v17.2a.8.8 0 0 0 1.23.67L12 17.5l6.77 4.37A.8.8 0 0 0 20 21.2V4a2 2 0 0 0-2-2H6z"/>' +
+            '<svg class="mob-ico--solid" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">' +
+                '<path d="M6 4.8Q6 3 7.8 3H16.2Q18 3 18 4.8V21L12 17.2L6 21L6 4.8Z"/>' +
             '</svg>',
         settings:
-            '<svg class="mob-ico--outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+            '<svg class="mob-ico--outline" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
                 '<circle cx="12" cy="12" r="3"/>' +
                 '<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>' +
             '</svg>' +
-            '<svg class="mob-ico--solid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<svg class="mob-ico--solid" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
                 '<circle cx="12" cy="12" r="3" fill="currentColor"/>' +
                 '<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>' +
             '</svg>'
