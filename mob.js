@@ -24,8 +24,21 @@
             '        -webkit-filter: none !important;',
             '    }',
             '',
+            '    /* Всегда чисто чёрный фон на мобилке (без динамического фона от постера) */',
+            '    html,',
+            '    body,',
             '    .background {',
-            '        background: #000 !important;',
+            '        background: #000000 !important;',
+            '        background-color: #000000 !important;',
+            '    }',
+            '    .background canvas,',
+            '    .background__one,',
+            '    .background__two,',
+            '    .background__fade,',
+            '    .full-start__background,',
+            '    .full-start-new__background {',
+            '        display: none !important;',
+            '        opacity: 0 !important;',
             '    }',
             '',
             '    /* 2. Чистый фон без лишних серых плашек и теней */',
@@ -432,13 +445,15 @@
                 '<path d="M6 4.8Q6 3 7.8 3H16.2Q18 3 18 4.8V21L12 17.2L6 21L6 4.8Z"/>' +
             '</svg>',
         settings:
-            '<svg class="mob-ico--outline" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
-                '<circle cx="12" cy="12" r="3"/>' +
-                '<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>' +
+            '<svg class="mob-ico--outline" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">' +
+                '<circle cx="5.5" cy="12" r="1.5"/>' +
+                '<circle cx="12" cy="12" r="1.5"/>' +
+                '<circle cx="18.5" cy="12" r="1.5"/>' +
             '</svg>' +
-            '<svg class="mob-ico--solid" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-                '<circle cx="12" cy="12" r="3" fill="currentColor"/>' +
-                '<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>' +
+            '<svg class="mob-ico--solid" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">' +
+                '<circle cx="5.5" cy="12" r="1.7"/>' +
+                '<circle cx="12" cy="12" r="1.7"/>' +
+                '<circle cx="18.5" cy="12" r="1.7"/>' +
             '</svg>'
     };
 
