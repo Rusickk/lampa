@@ -61,7 +61,7 @@
             '',
             '    /* Отступ снизу, чтобы описание не упиралось в нижнюю панель навигации */',
             '    .full-descr {',
-            '        padding-bottom: 5em !important;',
+            '        padding-bottom: 4em !important;',
             '    }',
             '',
             '    /* 4. Задник 16:9 и плавное затемнение постера снизу в чёрный фон */',
@@ -125,6 +125,86 @@
             '    @keyframes logoFadeIn {',
             '        from { opacity: 0; transform: translateY(3px); }',
             '        to { opacity: 1; transform: translateY(0); }',
+            '    }',
+            '',
+            '    /* 6. Тонкая минималистичная нижняя панель навигации без подписей */',
+            '    .navigation-bar {',
+            '        padding: 0 !important;',
+            '        left: 0 !important;',
+            '        right: 0 !important;',
+            '        bottom: 0 !important;',
+            '        background: rgba(8, 8, 10, 0.94) !important;',
+            '        backdrop-filter: blur(18px) !important;',
+            '        -webkit-backdrop-filter: blur(18px) !important;',
+            '        border-top: 1px solid rgba(255, 255, 255, 0.08) !important;',
+            '        padding-bottom: env(safe-area-inset-bottom, 0px) !important;',
+            '    }',
+            '',
+            '    .navigation-bar__body,',
+            '    body.glass--style .navigation-bar__body,',
+            '    body.glass--style-opacity--medium .navigation-bar__body,',
+            '    body.glass--style-opacity--blacked .navigation-bar__body,',
+            '    body.platform--apple .navigation-bar__body {',
+            '        border-radius: 0 !important;',
+            '        background: transparent !important;',
+            '        backdrop-filter: none !important;',
+            '        -webkit-backdrop-filter: none !important;',
+            '        box-shadow: none !important;',
+            '        padding: 0 !important;',
+            '        height: 48px !important;',
+            '        display: flex !important;',
+            '        align-items: center !important;',
+            '        justify-content: space-around !important;',
+            '    }',
+            '',
+            '    .navigation-bar__item {',
+            '        flex: 1 1 0 !important;',
+            '        height: 100% !important;',
+            '        display: flex !important;',
+            '        align-items: center !important;',
+            '        justify-content: center !important;',
+            '        color: rgba(255, 255, 255, 0.45) !important;',
+            '        transition: color 0.18s ease, transform 0.12s ease !important;',
+            '        -webkit-tap-highlight-color: transparent !important;',
+            '    }',
+            '',
+            '    .navigation-bar__item:active {',
+            '        transform: scale(0.88) !important;',
+            '    }',
+            '',
+            '    .navigation-bar__item.is-active {',
+            '        color: #ffffff !important;',
+            '    }',
+            '',
+            '    .navigation-bar__icon {',
+            '        width: 22px !important;',
+            '        height: 22px !important;',
+            '        margin: 0 !important;',
+            '        display: flex !important;',
+            '        align-items: center !important;',
+            '        justify-content: center !important;',
+            '    }',
+            '',
+            '    .navigation-bar__icon svg {',
+            '        width: 22px !important;',
+            '        height: 22px !important;',
+            '        display: block !important;',
+            '    }',
+            '',
+            '    .navigation-bar__item .mob-ico--solid {',
+            '        display: none !important;',
+            '    }',
+            '',
+            '    .navigation-bar__item.is-active .mob-ico--outline {',
+            '        display: none !important;',
+            '    }',
+            '',
+            '    .navigation-bar__item.is-active .mob-ico--solid {',
+            '        display: block !important;',
+            '    }',
+            '',
+            '    .navigation-bar__label {',
+            '        display: none !important;',
             '    }',
             '}'
         ].join('\n');
@@ -321,10 +401,204 @@
     }
 
     // =====================================================================
-    // 3. ИНИЦИАЛИЗАЦИЯ И СЛУШАТЕЛИ СОБЫТИЙ LAMPA
+    // 3. ТОНКАЯ НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ (Главная, Поиск, Закладки, Настройки)
+    // =====================================================================
+    var navIcons = {
+        main:
+            '<svg class="mob-ico--outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+                '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/>' +
+            '</svg>' +
+            '<svg class="mob-ico--solid" viewBox="0 0 24 24" fill="currentColor">' +
+                '<path d="M12.64 2.45a1 1 0 0 0-1.28 0l-9 7.5A1 1 0 0 0 2 10.72V20a2 2 0 0 0 2 2h5a1 1 0 0 0 1-1v-5.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V21a1 1 0 0 0 1 1h5a2 2 0 0 0 2-2v-9.28a1 1 0 0 0-.36-.77l-9-7.5z"/>' +
+            '</svg>',
+        search:
+            '<svg class="mob-ico--outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+                '<circle cx="11" cy="11" r="7"/>' +
+                '<line x1="20" y1="20" x2="16.2" y2="16.2"/>' +
+            '</svg>' +
+            '<svg class="mob-ico--solid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' +
+                '<circle cx="11" cy="11" r="7"/>' +
+                '<line x1="20" y1="20" x2="16.2" y2="16.2"/>' +
+            '</svg>',
+        bookmarks:
+            '<svg class="mob-ico--outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+                '<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/>' +
+            '</svg>' +
+            '<svg class="mob-ico--solid" viewBox="0 0 24 24" fill="currentColor">' +
+                '<path d="M6 2a2 2 0 0 0-2 2v17.2a.8.8 0 0 0 1.23.67L12 17.5l6.77 4.37A.8.8 0 0 0 20 21.2V4a2 2 0 0 0-2-2H6z"/>' +
+            '</svg>',
+        settings:
+            '<svg class="mob-ico--outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+                '<circle cx="12" cy="12" r="3"/>' +
+                '<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>' +
+            '</svg>' +
+            '<svg class="mob-ico--solid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+                '<circle cx="12" cy="12" r="3" fill="currentColor"/>' +
+                '<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>' +
+            '</svg>'
+    };
+
+    function updateNavBarActive() {
+        var bar = document.querySelector('.navigation-bar');
+        if (!bar) return;
+
+        var activeKey = '';
+        try {
+            var ctrl = window.Lampa && Lampa.Controller && Lampa.Controller.enabled ? Lampa.Controller.enabled() : null;
+            var ctrlName = ctrl ? ctrl.name : '';
+
+            if (ctrlName === 'settings') {
+                activeKey = 'settings';
+            } else if (ctrlName === 'search') {
+                activeKey = 'search';
+            } else if (window.Lampa && Lampa.Activity && Lampa.Activity.active) {
+                var act = Lampa.Activity.active();
+                var comp = act ? act.component : '';
+                if (comp === 'main') activeKey = 'main';
+                else if (comp === 'bookmarks' || comp === 'favorite') activeKey = 'bookmarks';
+            }
+        } catch (e) {}
+
+        var items = bar.querySelectorAll('.navigation-bar__item');
+        for (var i = 0; i < items.length; i++) {
+            var action = items[i].getAttribute('data-action');
+            if (action === activeKey) {
+                items[i].classList.add('is-active');
+            } else {
+                items[i].classList.remove('is-active');
+            }
+        }
+    }
+
+    function closeOverlaysIfOpen() {
+        try {
+            var ctrl = window.Lampa && Lampa.Controller && Lampa.Controller.enabled ? Lampa.Controller.enabled() : null;
+            if (ctrl && (ctrl.name === 'settings' || ctrl.name === 'search')) {
+                Lampa.Controller.back();
+            }
+        } catch (e) {}
+    }
+
+    function handleNavAction(action) {
+        if (!window.Lampa) return;
+
+        var ctrl = Lampa.Controller && Lampa.Controller.enabled ? Lampa.Controller.enabled() : null;
+        var ctrlName = ctrl ? ctrl.name : '';
+
+        if (action === 'main') {
+            closeOverlaysIfOpen();
+            var actMain = Lampa.Activity && Lampa.Activity.active ? Lampa.Activity.active() : null;
+            if (!actMain || actMain.component !== 'main') {
+                var src = Lampa.Storage ? Lampa.Storage.field('source') : 'tmdb';
+                Lampa.Activity.push({
+                    url: '',
+                    title: (Lampa.Lang ? Lampa.Lang.translate('title_main') : 'Главная') + ' - ' + String(src).toUpperCase(),
+                    component: 'main',
+                    source: src
+                });
+            }
+        } else if (action === 'search') {
+            if (ctrlName === 'search') {
+                Lampa.Controller.back();
+            } else {
+                if (ctrlName === 'settings') Lampa.Controller.back();
+                if (Lampa.Search && typeof Lampa.Search.open === 'function') {
+                    Lampa.Search.open();
+                }
+            }
+        } else if (action === 'bookmarks') {
+            closeOverlaysIfOpen();
+            var actBm = Lampa.Activity && Lampa.Activity.active ? Lampa.Activity.active() : null;
+            if (!actBm || actBm.component !== 'bookmarks') {
+                var bmTitle = Lampa.Lang ? Lampa.Lang.translate('settings_input_links') : 'Закладки';
+                if (Lampa.Router && typeof Lampa.Router.call === 'function') {
+                    Lampa.Router.call('bookmarks', { title: bmTitle });
+                } else {
+                    Lampa.Activity.push({
+                        url: '',
+                        title: bmTitle,
+                        component: 'bookmarks',
+                        page: 1
+                    });
+                }
+            }
+        } else if (action === 'settings') {
+            if (ctrlName === 'settings') {
+                Lampa.Controller.back();
+            } else {
+                if (ctrlName === 'search') Lampa.Controller.back();
+                Lampa.Controller.toggle('settings');
+            }
+        }
+
+        setTimeout(updateNavBarActive, 50);
+    }
+
+    function setupNavigationBar(attempt) {
+        if (window.innerWidth > 480) return;
+
+        var body = document.querySelector('.navigation-bar__body');
+        if (!body) {
+            if ((attempt || 0) < 20) {
+                setTimeout(function () { setupNavigationBar((attempt || 0) + 1); }, 100);
+            }
+            return;
+        }
+
+        if (body.getAttribute('data-mob-custom') === '1') {
+            updateNavBarActive();
+            return;
+        }
+        body.setAttribute('data-mob-custom', '1');
+
+        var order = ['main', 'search', 'bookmarks', 'settings'];
+        var html = '';
+        for (var i = 0; i < order.length; i++) {
+            var key = order[i];
+            html +=
+                '<div class="navigation-bar__item" data-action="' + key + '">' +
+                    '<div class="navigation-bar__icon">' + navIcons[key] + '</div>' +
+                '</div>';
+        }
+        body.innerHTML = html;
+
+        var items = body.querySelectorAll('.navigation-bar__item');
+        for (var j = 0; j < items.length; j++) {
+            (function (item) {
+                item.addEventListener('click', function (ev) {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    handleNavAction(item.getAttribute('data-action'));
+                });
+            })(items[j]);
+        }
+
+        // Пересчёт высоты экрана Lampa под новую тонкую панель
+        if (window.Lampa && Lampa.Layer && typeof Lampa.Layer.update === 'function') {
+            setTimeout(function () { Lampa.Layer.update(); }, 50);
+        }
+
+        // Отслеживание активной вкладки
+        if (window.Lampa && Lampa.Listener) {
+            Lampa.Listener.follow('activity', function (e) {
+                if (e.type === 'start') updateNavBarActive();
+            });
+        }
+        if (window.Lampa && Lampa.Controller && Lampa.Controller.listener) {
+            Lampa.Controller.listener.follow('toggle', function () {
+                updateNavBarActive();
+            });
+        }
+
+        updateNavBarActive();
+    }
+
+    // =====================================================================
+    // 4. ИНИЦИАЛИЗАЦИЯ И СЛУШАТЕЛИ СОБЫТИЙ LAMPA
     // =====================================================================
     function initPlugin() {
         injectStyles();
+        setupNavigationBar(0);
 
         // Отключаем блюр постеров в настройках Lampa для мобильных
         if (window.innerWidth <= 480) {
